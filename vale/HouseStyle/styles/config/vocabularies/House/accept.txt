@@ -1,0 +1,29 @@
+[Hh]elm
+[Hh]omelab
+[Tt]ailnet
+Belan
+Cilium
+circe
+Claude Code
+ETags?
+gitignored
+Grafana
+Javadoc
+JSDoc
+k3s
+Keycloak
+kubeconform
+kubectl
+Let's Encrypt
+Mbps
+oauth2
+Prometheus
+restic
+sbt
+scalafmt
+shellcheck
+sysctl
+Tailscale
+Temurin
+Traefik
+zoneless

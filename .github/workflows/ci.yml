@@ -1,0 +1,26 @@
+# Checks this repository on every pull request. The docs job runs this commit's own docs.yml, so a
+# change to the shared workflow or the Vale rules is tested here before any project pins it.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    uses: ./.github/workflows/docs.yml
+    with:
+      files: README.md claude/house-style/skills/*/SKILL.md
+
+  hooks:
+    name: Hook tests
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -I claude/house-style/hooks/test_no_em_dash.py

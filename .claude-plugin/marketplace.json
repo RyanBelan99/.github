@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ryanbelan",
+  "description": "Ryan Belan's Claude Code plugins.",
+  "owner": {
+    "name": "Ryan Belan"
+  },
+  "plugins": [
+    {
+      "name": "house-style",
+      "description": "Style guides for code, docs, and pull requests as skills, a read-only style audit agent, and a hook that blocks em dashes.",
+      "source": "./claude/house-style",
+      "category": "development"
+    }
+  ]
+}

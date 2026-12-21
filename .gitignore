@@ -1,0 +1,5 @@
+.DS_Store
+# `vale sync` installs everything under .vale/, so none of it is committed here.
+.vale/
+# The Vale package as built for a release.
+HouseStyle.zip

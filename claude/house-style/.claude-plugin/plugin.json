@@ -1,0 +1,9 @@
+{
+  "name": "house-style",
+  "description": "Ryan Belan's style guides for code, docs, and pull requests as skills, a read-only style audit agent, and a hook that blocks em dashes.",
+  "author": {
+    "name": "Ryan Belan"
+  },
+  "repository": "https://github.com/RyanBelan99/.github",
+  "license": "MIT"
+}

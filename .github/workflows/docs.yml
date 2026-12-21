@@ -1,0 +1,63 @@
+# Checks Markdown docs against Google's style guides: wording with Vale (the developer documentation
+# style guide, through the project's .vale.ini) and formatting with markdownlint (the docguide).
+#
+# A project calls it from its own workflow, pinned to a commit of this repository:
+#
+#   jobs:
+#     docs:
+#       uses: RyanBelan99/.github/.github/workflows/docs.yml@<commit> # v1.0.0
+#       with:
+#         files: README.md docs/*.md
+#
+# Vale reads the project's .vale.ini, which installs the Google and HouseStyle packages.
+# markdownlint uses this repository's .markdownlint-cli2.yaml, from the same commit as this file.
+name: docs
+
+on:
+  workflow_call:
+    inputs:
+      files:
+        description: The Markdown files to check, separated by spaces. Globs such as docs/*.md work.
+        type: string
+        default: README.md docs/*.md
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: Docs style
+    runs-on: ubuntu-24.04-arm
+    env:
+      FILES: ${{ inputs.files }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # This repository at the commit the caller pinned, for the shared markdownlint rules.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .standards
+          persist-credentials: false
+      - name: Install Vale 3.29.0 (checksum-pinned)
+        run: |
+          curl -fsSLo /tmp/vale.tgz \
+            https://github.com/errata-ai/vale/releases/download/v3.29.0/vale_3.29.0_Linux_arm64.tar.gz
+          echo "ffff63b3aaf97ca3c7e0a0c5226a8ddf7c21f21f1695e40461b0037d2189ba74  /tmp/vale.tgz" | sha256sum -c -
+          mkdir -p "$HOME/bin" && tar -xzf /tmp/vale.tgz -C "$HOME/bin" vale
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+      # Errors and warnings fail the job. Suggestions only show in the log.
+      - name: Wording (Vale, Google style)
+        run: |
+          vale sync
+          # FILES is a list of globs for the shell to expand.
+          # shellcheck disable=SC2086
+          out=$(vale --minAlertLevel=warning --output=line $FILES) || true
+          echo "$out"
+          test -z "$out"
+      - name: Formatting (markdownlint, Google docguide)
+        run: |
+          # shellcheck disable=SC2086
+          npx --yes markdownlint-cli2@0.24.2 --config .standards/.markdownlint-cli2.yaml $FILES

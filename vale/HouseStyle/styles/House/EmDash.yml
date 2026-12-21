@@ -1,0 +1,7 @@
+# Google's guide uses em dashes, but the house style never does.
+extends: existence
+message: "Use a colon, a period, or parentheses instead of an em dash."
+level: error
+nonword: true
+tokens:
+  - '\x{2014}'
